@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>اختاري</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Tahoma", sans-serif;
+      background: linear-gradient(135deg, #1e3c72, #2a5298);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      text-align: center;
+    }
+    h1 {
+      margin-bottom: 20px;
+      font-size: 32px;
+      font-weight: bold;
+    }
+    .choices {
+      display: flex;
+      gap: 30px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 40px;
+    }
+    .choice {
+      background: rgba(255,255,255,0.1);
+      border-radius: 12px;
+      padding: 10px;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease;
+      text-align: center;
+      color: #fff;
+    }
+    .choice:hover {
+      transform: scale(1.05);
+      background: rgba(255,255,255,0.25);
+    }
+    .choice img {
+      width: 160px;
+      border-radius: 10px;
+      margin-bottom: 10px;
+    }
+    .message, .subChoices {
+      margin-top: 20px;
+      background: rgba(255,255,255,0.15);
+      padding: 20px;
+      border-radius: 12px;
+      font-size: 18px;
+      line-height: 1.7;
+      max-width: 600px;
+      display: none;
+    }
+    .subChoices button {
+      margin: 10px;
+      padding: 10px 20px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      background: rgba(255,255,255,0.2);
+      color: #fff;
+      font-size: 18px;
+    }
+    .subChoices button:hover {
+      background: rgba(255,255,255,0.35);
+    }
+  </style>
+</head>
+<body>
+  <h1>اختاري</h1>
+
+  <!-- صورتين رئيسيتين -->
+  <div class="choices" id="mainChoices">
+    <div class="choice" onclick="showLoveQuestion()">
+      <img src="1.jpg" alt="الخيار الأول">
+      <p>الخيار الأول</p>
+    </div>
+    <div class="choice" onclick="showMessage()">
+      <img src="2.jpg" alt="الخيار الثاني">
+      <p>الخيار الثاني</p>
+    </div>
+  </div>
+
+  <!-- السؤال تحبيني -->
+  <div id="loveQuestion" class="subChoices">
+    <h2>تحبيني؟</h2>
+    <button onclick="showAnswer('ايه')">ايه</button>
+    <button onclick="showAnswer('ايييييييي أحبك ❤️')">ايييييييي أحبك ❤️</button>
+  </div>
+
+  <!-- الرسالة -->
+  <div id="messageBox" class="message">
+    قلبي وحياتي لاتشيلين هم يا دنياي ولا تتوترين، انتي قدها وانا واثقه بحبيبتي  
+    وباذن الله الاختبار سهل. انتي سويتي الي عليك وتعبك مابيضيع صدقيني 🌸
+  </div>
+
+  <!-- مكان الجواب -->
+  <div id="answerBox" class="message"></div>
+
+  <script>
+    function showLoveQuestion() {
+      document.getElementById('mainChoices').style.display = 'none';
+      document.getElementById('loveQuestion').style.display = 'block';
+    }
+    function showMessage() {
+      document.getElementById('mainChoices').style.display = 'none';
+      document.getElementById('messageBox').style.display = 'block';
+    }
+    function showAnswer(text) {
+      document.getElementById('loveQuestion').style.display = 'none';
+      const box = document.getElementById('answerBox');
+      box.textContent = text;
+      box.style.display = 'block';
+    }
+  </script>
+</body>
+</html>
+
